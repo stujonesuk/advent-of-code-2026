@@ -2,8 +2,10 @@
 
 import os
 from pathlib import Path
-from typing import Any, List, Callable
+from typing import TYPE_CHECKING, Any, List, Callable
 
+if TYPE_CHECKING:
+    from _typeshed import SupportsRichComparison
 
 def get_input_path(day: int, part: int) -> Path | None:
     """Get the path to the input file for a given day and part.
@@ -86,6 +88,15 @@ def mul(numbers: list[int]) -> int:
     for n in numbers:
         result *= n
     return result
+
+def frequency[T](values: list[T]) -> dict[T, int]:
+    counts = { i: 0 for i in set(values) }
+    for i in values:
+        counts[i] += 1
+    return counts
+
+def sort_on_values(input: dict) -> list:
+    return sorted(input, key=lambda x: input[x])
 
 class Grid:
     """A 2D grid structure for storing and accessing grid objects.
