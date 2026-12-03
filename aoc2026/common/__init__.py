@@ -1,11 +1,7 @@
 """Shared utilities for Advent of Code solutions."""
 
-import os
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, List, Callable
-
-if TYPE_CHECKING:
-    from _typeshed import SupportsRichComparison
+from typing import Any, List, Callable
 
 def get_input_path(day: int, part: int) -> Path | None:
     """Get the path to the input file for a given day and part.
@@ -70,7 +66,6 @@ def read_input_lines[T](day: int, part: int, mutator:  Callable[[str], T] = str)
         return None
     return list(map(mutator, content.strip().split('\n')))
 
-
 def ascending_range_inclusive(bound1: int, bound2: int):
     if bound1 > bound2:
         return range(bound2, bound1 + 1)
@@ -106,6 +101,23 @@ class Grid:
         max_x: Maximum x-coordinate (0-indexed)
         objects: Dictionary of grid objects indexed by y then x coordinates
     """
+
+    @classmethod
+    def read_input(cls: type, day: int, part: int, data_object_type) -> 'Grid | None':
+        """Read input file for a given day and return a Grid object.
+        
+        Args:
+            day: The day number (1-12)
+            part: Part number (1 or 2)
+            data_object_type: Class to instantiate for each grid position
+            
+        Returns:
+            Grid object representing the input data, or None if file not found
+        """
+        lines = read_input_lines(day, part)
+        if lines is None:
+            return None
+        return Grid(lines, data_object_type)
     
     def __init__(self, data: List[str], data_object_type) -> None:
         """Initialize a grid from string data.
