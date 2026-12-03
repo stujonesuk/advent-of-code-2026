@@ -21,8 +21,10 @@ def part_one():
         rows.append(set(positions))
     count = 0
     for i, top in enumerate(rows):
-        for j, bottom in enumerate(rows[i+1:]):
-            count += sum(map(lambda x: 1, filter(lambda x: (x >> 8) - (x & 255) == j + 1, bottom & top)))
+        for pos in top:
+            diff = (pos >> 8) - (pos & 255)
+            if i + diff < len(rows) and pos in rows[i + diff]:
+                count += 1
     return count
 
 def part_two():
