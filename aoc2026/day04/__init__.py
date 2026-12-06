@@ -76,7 +76,7 @@ def part_one():
 
 def part_two():
     """Solve part two."""
-    lines = read_input_lines(4, 1, get_mapping_values)
+    lines = read_input_lines(4, 2, get_mapping_values)
     if lines is None:
         return None
     line = reduce(iconcat, lines, [])
