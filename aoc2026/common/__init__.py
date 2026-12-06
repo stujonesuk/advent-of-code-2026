@@ -78,12 +78,6 @@ def ascending_range_exclusive(bound1: int, bound2: int):
     else:
         return range(bound1 + 1, bound2)
 
-def mul(numbers: list[int]) -> int:
-    result = 1
-    for n in numbers:
-        result *= n
-    return result
-
 def frequency[T](values: list[T]) -> dict[T, int]:
     counts = { i: 0 for i in set(values) }
     for i in values:
